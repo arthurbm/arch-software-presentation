@@ -173,22 +173,29 @@ Tempo: 1min.
 
 ---
 layout: center
-class: text-center
+background: /images/vibe-coding-monitor.png
+class: text-center text-white
 ---
+
+<div class="absolute inset-0 bg-black/70"></div>
+
+<div class="relative z-10">
 
 # Vibe coding
 
-<div class="mt-6 text-2xl font-serif italic opacity-80">
+<div class="mt-6 text-2xl font-serif italic opacity-90">
 rodar o gerador, embarcar nas vibes,<br>esquecer que o código existe.
 </div>
 
 <v-click>
 
-<div class="mt-10 text-base opacity-70 max-w-2xl mx-auto">
+<div class="mt-10 text-base opacity-85 max-w-2xl mx-auto">
 Funciona pra throwaway. <strong>Em código que precisa durar, a entropia se acumula — cada mudança nova fica mais cara que a anterior.</strong>
 </div>
 
 </v-click>
+
+</div>
 
 <!--
 Slide nasce do tweet anterior. Cunhar vibecoding como termo — sem critério arquitetural, código vira lottery.
@@ -331,10 +338,6 @@ layout: statement
 Se o LLM é um compilador, então: <strong>explica pra ele, em inglês, o que é bom código.</strong>
 </div>
 
-<div v-click class="mt-6 text-sm opacity-60">
-(É o pitch implícito de skills, system prompts, CONTEXT.md, claude.md, .cursorrules — todos.)
-</div>
-
 <!--
 Setup pra dissensão. A pergunta é a do Matt: "como conserto o compilador?".
 
@@ -346,7 +349,8 @@ Tempo: 1min.
 -->
 
 ---
-layout: default
+layout: image-right
+image: /images/architects-table.png
 ---
 
 # O custo migrou de lugar
@@ -503,22 +507,20 @@ Tempo: 45s.
 
 # Falha 1 — Desalinhamento
 
-O agente entrega algo que não é o que você queria. Não porque é burro — porque o **Design Concept não está compartilhado**.
+O agente entrega algo que não é o que você queria. Não porque é burro — porque vocês nunca alinharam.
 
 <div class="mt-6 grid grid-cols-2 gap-6">
 
 <div>
 
-**A raiz: linguagem fragmentada.**
-
-> "Use the model as the backbone of a language. Commit the team to exercising that language relentlessly in all communication."
+> "No-one knows exactly what they want."
 
 <div class="text-right text-sm opacity-70 mt-2">
-— Eric Evans, <em>Domain-Driven Design</em> (2003)
+— David Thomas &amp; Andrew Hunt, <em>The Pragmatic Programmer</em>
 </div>
 
 <div class="mt-4 text-sm opacity-80">
-DDD ensinou em 2003: linguagem é decisão de arquitetura. <strong>CONTEXT.md</strong> é a Ubiquitous Language com leitor novo — o agente.
+Mesma falha de software clássico, agora com agente. O fix é o de sempre: <strong>obrigar a conversa ANTES do código</strong>.
 </div>
 
 </div>
@@ -529,7 +531,156 @@ DDD ensinou em 2003: linguagem é decisão de arquitetura. <strong>CONTEXT.md</s
 
 <div class="mt-3 space-y-2">
 <SkillCard name="/grill-me" description="Insiste, desambigua, puxa cada termo até ficar claro." />
-<SkillCard name="/grill-with-docs" description="Mesmo, mas referenciado ao CONTEXT.md e ADRs existentes." />
+<SkillCard name="/grill-with-docs" description="Mesmo, mas referenciado ao CONTEXT.md e ADRs existentes — gera ADRs ao longo do caminho." />
+</div>
+
+</div>
+
+</div>
+
+<!--
+Falha 1. Misalignment. A frase do Hunt & Thomas é DA literatura clássica — não inventaram um problema novo, só ressurge sob agente.
+
+O ponto: agente não é "burro", é desalinhado. Mesma falha que sempre existiu entre dev e cliente — só agora o cliente sou eu e o dev é o LLM.
+
+Skills: /grill-me e /grill-with-docs. A segunda também cuida de ADRs que surgem no caminho — vou voltar a ela em vários momentos.
+
+Tempo: 2min.
+-->
+
+---
+
+# Por dentro do /grill-with-docs
+
+<div class="mt-4 grid grid-cols-2 gap-10">
+
+<div>
+
+<div class="section-eyebrow">1 · entendimento compartilhado</div>
+
+<blockquote class="quote">
+"Interview me <em>relentlessly</em> about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one."
+</blockquote>
+
+<ul class="tight mt-4">
+  <li>pergunta uma de cada vez, sempre com recomendação</li>
+  <li>se a resposta tá no código, <strong>lê o código</strong> em vez de perguntar</li>
+  <li>desambigua termo vago, propõe o canônico</li>
+  <li>stress-testa relações com cenários concretos</li>
+</ul>
+
+</div>
+
+<div>
+
+<div class="section-eyebrow">2 · CONTEXT.md &amp; ADRs, <em>inline</em></div>
+
+Conforme cada termo se resolve, atualiza <code>CONTEXT.md</code> <strong>ao vivo</strong> — sem batch no fim.
+
+<div class="mt-4 text-sm">ADR só nasce se a decisão é:</div>
+
+<ul class="tight crit mt-2">
+  <li><strong>hard to reverse</strong></li>
+  <li><strong>surprising without context</strong></li>
+  <li>resultado de <strong>real trade-off</strong></li>
+</ul>
+
+<div class="mt-3 text-xs opacity-70 italic">
+Os três, ou é ruído. Esta apresentação foi feita assim — CONTEXT.md no repo, evoluído por grilling.
+</div>
+
+</div>
+
+</div>
+
+<style scoped>
+.section-eyebrow {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #fbbf24;
+  opacity: 0.85;
+  margin-bottom: 0.85rem;
+}
+.quote {
+  font-family: 'Fraunces', serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  font-style: italic;
+  border-left: 2px solid rgba(251, 191, 36, 0.35);
+  padding-left: 0.9rem;
+  margin: 0;
+  opacity: 0.88;
+}
+ul.tight {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+ul.tight li {
+  padding-left: 0.9rem;
+  position: relative;
+  margin-bottom: 0.4rem;
+  opacity: 0.78;
+}
+ul.tight li::before {
+  content: "·";
+  position: absolute;
+  left: 0.2rem;
+  color: #fbbf24;
+  font-weight: 700;
+}
+ul.crit li::before {
+  content: "✓";
+  font-size: 0.7rem;
+  color: #fbbf24;
+}
+</style>
+
+<!--
+Slide pra mostrar O QUE a skill faz por dentro — não só o nome.
+
+Esquerda: o coração — a pergunta-mãe da skill (relentlessly + design tree). Mais 4 táticas operacionais que a skill aplica.
+
+Direita: a saída material — CONTEXT.md vivendo em tempo real, e a heurística dos 3 critérios pra ADR.
+
+Esse slide é o que diferencia /grill-with-docs de "uma sessão de perguntas qualquer". A pirueta meta: esta palestra foi construída assim.
+
+Tempo: 2min.
+-->
+
+---
+
+# Falha 2 — Verbosidade
+
+O agente usa vinte palavras onde uma resolveria. Inventa termo novo a cada sessão. Queima contexto sem entregar densidade.
+
+<div class="mt-6 grid grid-cols-2 gap-6">
+
+<div>
+
+> "With a ubiquitous language, conversations among developers and expressions of the code are all derived from the same domain model."
+
+<div class="text-right text-sm opacity-70 mt-2">
+— Eric Evans, <em>Domain-Driven Design</em> (2003)
+</div>
+
+<div class="mt-4 text-sm opacity-80">
+DDD ensinou em 2003 pro time humano. <strong>CONTEXT.md</strong> aplica a mesma ideia ao leitor novo — o agente.
+</div>
+
+</div>
+
+<div>
+
+**O artefato + skill que atacam**
+
+<div class="mt-3 space-y-2">
+<SkillCard name="CONTEXT.md" description="Glossário versionado. Lido a cada sessão. É o Ubiquitous Language do projeto pra agentes." />
+<SkillCard name="/grill-with-docs" description="Mesmo grilling da Falha 1 — e atualiza CONTEXT.md inline conforme termos novos aparecem." />
 </div>
 
 <div class="mt-3 text-xs opacity-60 italic">
@@ -541,32 +692,38 @@ Esta apresentação tem um CONTEXT.md, construído por grilling.
 </div>
 
 <!--
-Falha 1. Não é "agente burro" — é "Design Concept fragmentado" (callback Brooks).
+Falha 2. Matt frame isso explicitamente como verbosity — agente joga muito token em coisas que um vocabulário compartilhado resolveria.
 
-DDD nomeou isso em 2003. A frase do Evans tem "relentlessly" — linguagem não é doc, é prática cobrada.
+Antes/depois do CONTEXT.md (exemplo do Matt):
+- ANTES: "There's a problem when a lesson inside a section of a course is made 'real' (i.e. given a spot in the file system)"
+- DEPOIS: "There's a problem with the materialization cascade"
 
-A meta-pirueta: esta palestra tem CONTEXT.md, construído por grilling. Posso abrir no terminal e mostrar pra turma.
+Mesma ideia, fração dos tokens. E o código que nasce daí usa o mesmo vocabulário — repo fica navegável.
+
+A meta-pirueta: esta palestra TEM um CONTEXT.md (este aqui). Posso abrir no terminal e mostrar — é o glossário desta palestra, construído em grilling.
 
 Tempo: 2min.
 -->
 
 ---
 
-# Falha 2 — Esquecimento entre sessões
+# Falha 3 — Código não-funcional
 
-A sessão fecha. O contexto evapora. Amanhã o agente começa do zero — e refaz decisões que você já tomou.
+Passa nos testes felizes, quebra em produção. Sem feedback, vibecoding com mais passos.
 
 <div class="mt-6 grid grid-cols-2 gap-6">
 
 <div>
 
-**O que precisa durar:**
+> "Always take small, deliberate steps. The rate of feedback is your speed limit."
 
-- **decisões** → ADR (Nygard, 2011)
-- **estado de trabalho** → /handoff doc
-- **terminologia** → CONTEXT.md
+<div class="text-right text-sm opacity-70 mt-2">
+— David Thomas &amp; Andrew Hunt, <em>The Pragmatic Programmer</em>
+</div>
 
-Tudo versionado. Tudo lido pela próxima sessão. Tudo é **input pro próximo prompt** — não doc seca pra humano futuro.
+<div class="mt-4 text-sm opacity-80">
+Sem teste falhando primeiro, o agente <em>alucina</em> spec a partir do código existente. O <strong>red → green → refactor</strong> é o que força a spec a virar contrato.
+</div>
 
 </div>
 
@@ -575,153 +732,182 @@ Tudo versionado. Tudo lido pela próxima sessão. Tudo é **input pro próximo p
 **Skills que atacam**
 
 <div class="mt-3 space-y-2">
-<SkillCard name="ADR" description="Contexto · Decisão · Consequências. Hard-to-reverse + surprising + real trade-off — os três, ou é ruído." />
-<SkillCard name="/handoff" description="Comprime sessão em doc passável a outra sessão, outro agente, ou você de amanhã." />
-</div>
-
-</div>
-
-</div>
-
-<!--
-Falha 2. Memória do projeto, não do agente. Tudo que precisa durar entre sessões vira artefato versionado.
-
-ADR existe desde 2011 (Nygard). O que mudou: agora o LEITOR primário é o agente futuro. ADR não é mais doc burocrática — é instrução pro próximo prompt.
-
-A heurística dos 3 critérios pra ADR (irreversível + surpreendente + trade-off real) é o que separa repo organizado de cemitério de ADRs.
-
-Tempo: 1min30.
--->
-
----
-
-# Falha 3 — Escopo gigante
-
-Issue grande gera código ruim. O agente otimiza local, não vê o todo.
-
-<div class="mt-6">
-
-**A resposta:** quebrar em **vertical slices** — tracer bullets (Hunt &amp; Thomas).
-
-<div class="mt-4 grid grid-cols-3 gap-3">
-<SkillCard name="/to-prd" description="Conversa → PRD estruturado, publicado no tracker." />
-<SkillCard name="/to-issues" description="PRD → issues independentes, cada uma um vertical slice." />
-<SkillCard name="/triage" description="Issues entram em fila, ganham labels, viram trabalho real." />
-</div>
-
-<v-click>
-
-<div class="mt-6 text-sm opacity-70 italic">
-Cada issue completa funciona ponta-a-ponta, mesmo que primitivamente. É o oposto de "criar a tabela X".
-</div>
-
-</v-click>
-
-</div>
-
-<!--
-Falha 3. Onde a maioria das equipes engasga: design grande vira backlog inadministrável.
-
-A trinca to-prd → to-issues → triage é o pipeline do design pra ação. PRD é o contrato que o agente vai EXECUTAR.
-
-Vertical slice / tracer bullet vem do Pragmatic Programmer (mesmo Hunt&Thomas que cunhou software entropy). Cada issue completa funciona ponta-a-ponta.
-
-Tempo: 1min30.
--->
-
----
-
-# Falha 4 — Código não-funcional
-
-Passa nos testes felizes, quebra em produção. **Sem feedback loop, vibecoding.**
-
-<div class="mt-6 grid grid-cols-2 gap-6 items-start">
-
-<div>
-
-**A raiz:** sem teste falhando primeiro, o agente *alucina* spec a partir do código existente.
-
-A pressão do red-green-refactor é o que força a spec a sair da cabeça e virar contrato.
-
-</div>
-
-<div>
-
 <SkillCard name="/tdd" description="Red → green → refactor. Teste falhando ANTES do código. Não negociável." />
-
+<SkillCard name="/diagnose" description="Loop disciplinado pra bugs difíceis: reproduzir → minimizar → hipotetizar → instrumentar → corrigir." />
 </div>
 
 </div>
 
-<v-click>
-
-<div class="mt-8 text-center text-base italic opacity-80">
-"Things tend to disaster." — e o teste é a fricção que reverte a tendência.
 </div>
-
-</v-click>
 
 <!--
-Falha 4. Sem teste falhando primeiro, o agente alucina spec a partir do código. Isso é vibecoding — callback explícito ao Ato 1.
+Falha 3. Matt cita Hunt & Thomas de novo — "rate of feedback is your speed limit". Conceito-âncora: TDD não é dogma, é controle de velocidade.
 
-A frase final é Hunt & Thomas de novo. Software entropy. O teste é a única fricção que reverte a queda.
+Skills: /tdd e /diagnose. Diagnose é menos óbvia mas Matt frame ela aqui — quando o código não funciona e você não sabe POR QUÊ, é loop de diagnóstico disciplinado.
 
 Tempo: 1min30.
 -->
 
 ---
 
-# Transversal: a fronteira AFK / HITL
+# Transversal: os labels do /triage
 
-Cada artefato carrega um label. O label é **decisão arquitetural** sobre nível de autonomia.
+A skill <code>/triage</code> move toda issue por um pequeno estado-máquina. **Dois desses estados** codificam literalmente a fronteira AFK / HITL.
+
+<div class="states-row">
+
+  <div class="state">
+    <div class="badge muted">needs-triage</div>
+    <div class="state-desc">maintainer ainda não avaliou</div>
+  </div>
+
+  <div class="state">
+    <div class="badge muted">needs-info</div>
+    <div class="state-desc">esperando reporter responder</div>
+  </div>
+
+  <div class="state highlight">
+    <TriageLabel type="afk" size="md" />
+    <div class="state-name">ready-for-agent</div>
+    <div class="state-desc"><strong>AFK</strong> — contrato testável, agente codifica sozinho</div>
+  </div>
+
+  <div class="state highlight">
+    <TriageLabel type="hitl" size="md" />
+    <div class="state-name">ready-for-human</div>
+    <div class="state-desc"><strong>HITL</strong> — julgamento, taste, decisão de design</div>
+  </div>
+
+  <div class="state">
+    <div class="badge muted">wontfix</div>
+    <div class="state-desc">vai pro <code>.out-of-scope/</code></div>
+  </div>
+
+</div>
+
+<v-click>
+
+<div class="mt-8 text-sm opacity-75">
+Cada issue carrega UM state + UMA categoria (<code>bug</code> ou <code>enhancement</code>). Quem aplica mal essa fronteira paga em retrabalho — ou pior, em PR ruim mergeado às 3 da manhã pelo agente.
+</div>
+
+</v-click>
+
+<style scoped>
+.states-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+  align-items: stretch;
+}
+.state {
+  padding: 0.85rem 0.7rem 0.95rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.state.highlight {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+.badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.45rem;
+  border-radius: 0.18rem;
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(120, 113, 108, 0.25);
+  color: rgba(255, 255, 255, 0.5);
+}
+.state-name {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.92;
+  letter-spacing: 0.01em;
+}
+.state-desc {
+  font-size: 0.66rem;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+.state-desc code {
+  font-size: 0.95em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0px 3px;
+  border-radius: 2px;
+}
+</style>
+
+<!--
+Slide transversal. Mostra os 5 state labels reais de /triage. Os 2 do meio destacados são onde a fronteira AFK/HITL vive.
+
+- needs-triage / needs-info / wontfix: 3 estados administrativos
+- ready-for-agent (AFK): tem contrato testável, agente faz sozinho
+- ready-for-human (HITL): exige julgamento
+
+Toda issue também ganha UMA categoria (bug | enhancement). A skill cuida de mover entre estados.
+
+Voltamos a esses labels no Ato 3, quando as 5 issues geradas a partir da #46 do Gambi forem classificadas.
+
+Tempo: 1min30.
+-->
+
+---
+
+# Falha 4 — Ball of Mud
+
+Cada commit deixa o codebase um pouco mais difícil de mudar. Multiplique pela velocidade do agente.
 
 <div class="mt-6 grid grid-cols-2 gap-6">
 
-<div class="p-4 border-2 border-emerald-600 rounded bg-emerald-50/30">
-  <TriageLabel type="afk" size="md" />
-  <div class="mt-3 text-sm"><strong>Quando:</strong> escopo claro, contrato testável</div>
-  <div class="mt-2 text-sm"><strong>Risco se errar:</strong> merge ruim sem ninguém ver</div>
+<div>
+
+> "Invest in the design of the system <em>every day</em>."
+
+<div class="text-right text-sm opacity-70 mt-2">
+— Kent Beck, <em>Extreme Programming Explained</em>
 </div>
 
-<div class="p-4 border-2 border-amber-600 rounded bg-amber-50/30">
-  <TriageLabel type="hitl" size="md" />
-  <div class="mt-3 text-sm"><strong>Quando:</strong> requer julgamento, taste, domínio</div>
-  <div class="mt-2 text-sm"><strong>Risco se errar:</strong> ciclo lento sem necessidade</div>
+<div class="mt-5">
+
+> "The best modules are deep. They allow a lot of functionality to be accessed through a simple interface."
+
+<div class="text-right text-sm opacity-70 mt-2">
+— John Ousterhout, <em>A Philosophy of Software Design</em>
 </div>
 
 </div>
 
-<v-click>
-
-<div class="mt-6 text-sm opacity-70">
-Atravessa as 4 falhas. Cada PRD, issue, ADR ou handoff doc ganha um desses — e quem desenha mal essa fronteira paga em retrabalho.
 </div>
 
-</v-click>
+<div>
+
+**Skills que atacam**
+
+<div class="mt-3 space-y-2">
+<SkillCard name="/to-prd" description="Antes de virar PRD, te quizza sobre QUAIS módulos a feature vai tocar." />
+<SkillCard name="/zoom-out" description="Pede pro agente explicar um trecho no contexto do sistema inteiro — não só do arquivo." />
+<SkillCard name="/improve-codebase-architecture" description="Reescaneia o codebase em busca de deepening, acoplamento, seams perdidos. Deep-dive a seguir." />
+</div>
+
+</div>
+
+</div>
 
 <!--
-Slide transversal. Vale pra todas as 4 falhas anteriores — cada artefato que sai delas é classificável como AFK ou HITL.
+Falha 4. Matt cita Kent Beck E Ousterhout — investir em design DIÁRIO, e a definição de "deep module". A IA acelera entropia; a contramedida é tocar o design TODO DIA, não em sprints arquiteturais.
 
-A regra prática: se o contrato cabe num teste, é AFK. Se precisa de "essa frase faz sentido?", é HITL.
+Skills: /to-prd força você a pensar em módulos ANTES de criar a tarefa. /zoom-out tira o agente do tunnel-vision de arquivo único. /improve-codebase-architecture é a varredura terapêutica — abre o deep-dive nos próximos slides.
 
-Voltamos a essa fronteira no Ato 3 ao classificar as issues geradas a partir da #46 do Gambi.
-
-Tempo: 1min30.
--->
-
----
-layout: section
----
-
-# Falha 4.5
-## A degradação chega mesmo assim.
-
-<!--
-Virada pro deep-dive. As 4 falhas anteriores são PREVENTIVAS. Mas mesmo aplicando todas, codebase vivo degrada. Por isso existe uma 5ª resposta, RETROATIVA.
-
-Próximos 4 slides são deep-dive na /improve-codebase-architecture.
-
-Tempo: 30s.
+Tempo: 2min.
 -->
 
 ---
@@ -974,18 +1160,23 @@ Tempo: 2min.
 
 ---
 layout: quote
-class: text-center
+background: /images/cathedral-restoration.png
+class: text-center text-white
 ---
+
+<div class="absolute inset-0 bg-black/72"></div>
+
+<div class="relative z-10">
 
 # Anti-veneno arquitetural
 
-<div class="mt-8 text-lg opacity-80 italic">
+<div class="mt-8 text-lg opacity-85 italic">
 Lembra do <em>duct-tape-and-baling-wire spaghetti-code jungle</em>?
 </div>
 
 <v-click>
 
-<div class="mt-8 text-base">
+<div class="mt-8 text-base opacity-90">
 A skill ataca essa entropia <strong>retroativamente</strong>:
 encontra os deepening que ninguém viu,
 propõe sem impor,
@@ -993,6 +1184,8 @@ deixa humano + ADR decidirem.
 </div>
 
 </v-click>
+
+</div>
 
 <!--
 Fechamento do Ato 2. Callback explícito ao Foote & Yoder do slide 10 do Ato 1.
@@ -1017,7 +1210,7 @@ class: text-white
 # Em código vivo
 
 <div class="mt-4 text-xl opacity-70 font-serif italic">
-fluxo real na Issue #46 do Gambi
+do design ambíguo ao trabalho executável
 </div>
 
 </div>
@@ -1030,7 +1223,7 @@ Tempo: 5s.
 
 ---
 
-# O caso: Gambi, Issue #46
+# O caso: uma ideia em conversa
 
 <div class="grid grid-cols-2 gap-6 mt-4">
 
@@ -1046,39 +1239,38 @@ Tempo: 5s.
 github.com/arthurbm/gambi
 </div>
 
+<div class="mt-6 text-sm opacity-75 italic">
+Nada de issue escrita ainda. Só uma ideia que ronda há uns dias.
 </div>
 
-<div class="issue-card">
+</div>
 
-<div class="issue-eyebrow">
+<div class="idea-card">
+
+<div class="idea-eyebrow">
   <span class="dot"></span>
-  issue #46 · gambi
+  ideia em conversa
 </div>
 
-<div class="issue-title">
-feat(observability): phase 2 tracing, persistence, and aggregate metrics
+<div class="idea-seed">
+"Tô pensando em adicionar uma fila quando os participants ficam ocupados — em vez de rejeitar a request de cara."
 </div>
 
-<div class="issue-body">
-Promover requestId como correlation key, persistir eventos por sala, agregar p50/p95 TTFT e duração, preparar tracing pra <code>gambi agents</code>.
-</div>
+<div class="idea-rule"></div>
 
-<div class="issue-rule"></div>
-
-<div class="issue-meta">
-  <span class="meta-label">Escopo</span>
-  <span class="meta-value">arquitetural puro · event model · persistence layer · correlation contract · aggregate views</span>
+<div class="idea-tease">
+Tem coisa escondida aí. Vou deixar a skill puxar.
 </div>
 
 </div>
 
 <style>
-.issue-card {
+.idea-card {
   padding: 1.1rem 1.25rem 1.2rem;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.issue-eyebrow {
+.idea-eyebrow {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 0.62rem;
   text-transform: uppercase;
@@ -1090,53 +1282,38 @@ Promover requestId como correlation key, persistir eventos por sala, agregar p50
   gap: 0.45rem;
   margin-bottom: 0.85rem;
 }
-.issue-eyebrow .dot {
+.idea-eyebrow .dot {
   width: 0.4rem;
   height: 0.4rem;
   background: #fbbf24;
   border-radius: 50%;
   flex-shrink: 0;
 }
-.issue-title {
+.idea-seed {
   font-family: 'Fraunces', serif;
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  font-size: 0.98rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
   margin-bottom: 0.85rem;
+  opacity: 0.92;
 }
-.issue-body {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  opacity: 0.72;
-  margin-bottom: 1rem;
-}
-.issue-rule {
+.idea-rule {
   width: 1.8rem;
   height: 1px;
   background: rgba(255, 255, 255, 0.25);
   margin-bottom: 0.7rem;
 }
-.issue-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.72rem;
-}
-.issue-meta .meta-label {
+.idea-tease {
   font-family: 'JetBrains Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  opacity: 0.45;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+  font-style: italic;
 }
-.issue-meta .meta-value {
-  opacity: 0.72;
-  line-height: 1.45;
-}
-.issue-card code {
+.idea-card code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.88em;
+  font-size: 0.85em;
   background: rgba(251, 191, 36, 0.12);
   padding: 1px 5px;
   border-radius: 2px;
@@ -1146,9 +1323,13 @@ Promover requestId como correlation key, persistir eventos por sala, agregar p50
 </div>
 
 <!--
-Setup do demo. O Gambi NÃO é o "caso ruim" — é um codebase que já segue os princípios. Por isso a demo é convincente: mostramos o fluxo num projeto saudável, não em um lixão.
+Setup do demo. Gambi NÃO é caso ruim — é codebase saudável, com CONTEXT.md, ADRs, skills-lock. Demonstro o fluxo num projeto que já pratica o que prego.
 
-A Issue #46 é real, foi escrita por mim, já passou por triage. Ela é GRANDE — observability phase 2 envolve persistence, aggregates, tracing. Cabe muito mais do que cabe num demo de 8min. Por isso ela é IDEAL pra demoar grilling + decomposição: não dá pra simplesmente "ler a issue e codar" — precisa quebrar.
+A ideia é DELIBERADAMENTE crua — uma frase que eu diria pra um colega no café. Não cito `PARTICIPANT_BUSY`, não escolho escopo, não estruturo perguntas. Isso tudo é trabalho do grilling — se eu já chegasse pronto, a demo perde o ponto.
+
+Mentalmente eu já sei (do código `packages/core/src/hub.ts`) que hoje o hub rejeita com `PARTICIPANT_BUSY`. Mas isso a SKILL vai descobrir e me mostrar — não eu pra ela.
+
+A demo prova que essa frase vaga vira 5 issues escopadas + ADRs + PRD em ~8min.
 
 Tempo: 1min30.
 -->
@@ -1157,16 +1338,17 @@ Tempo: 1min30.
 
 # O fluxo que vamos rodar
 
-```mermaid {scale: 0.7, theme: 'base', themeVariables: { 'background': 'transparent', 'fontFamily': 'inherit' }}
-flowchart LR
+<div class="flex justify-center mt-2">
+
+```mermaid {scale: 0.55, theme: 'base', themeVariables: { 'background': 'transparent', 'fontFamily': 'inherit' }}
+flowchart TB
   Conv["Conversa<br/>humano + Claude"] --> G["/grill-with-docs"]
   G --> P["/to-prd"]
   P --> I["/to-issues"]
   I --> H["/handoff"]
-  G -.-> CTX["CONTEXT.md<br/>+ ADRs"]
+  G -.-> CTX["CONTEXT.md + ADRs"]
   P -.-> PRD["PRD no tracker"]
-  Issues["issues escopadas<br/>com labels AFK / HITL"]
-  I -.-> Issues
+  I -.-> Issues["issues escopadas<br/>labels AFK / HITL"]
   H -.-> Next["próxima sessão<br/>humano ou agente AFK"]
   classDef skill fill:#fbbf24,stroke:#92400e,stroke-width:2px,color:#1c1917,font-weight:600
   classDef artifact fill:#f5f5f4,stroke:#a8a29e,stroke-width:1px,color:#44403c
@@ -1177,6 +1359,8 @@ flowchart LR
   linkStyle 0,1,2,3 stroke:#92400e,stroke-width:2.5px
   linkStyle 4,5,6,7 stroke:#a8a29e,stroke-width:1.5px,stroke-dasharray:4 3
 ```
+
+</div>
 
 <!--
 Mapa do que vai acontecer nos próximos 4 slides. As 4 skills em amarelo são os 4 momentos da demo. Cada um produz um artefato concreto (CONTEXT.md, ADR, PRD, issues, handoff doc).
@@ -1194,17 +1378,17 @@ Tempo: 45s.
 demo · passo 1 de 4
 </div>
 
-A skill abre a issue, lê CONTEXT.md + ADRs do Gambi, e começa a perguntar.
+A skill lê o CONTEXT.md + ADRs do Gambi, parte da **mesma frase do slide anterior**, e começa a puxar.
 
 ```bash
-$ /grill-with-docs leia a Issue #46 e me ajude a decompor
+$ /grill-with-docs tô pensando em adicionar uma fila quando os participants ficam ocupados — em vez de rejeitar a request de cara
 ```
 
 **O que vou destacar ao vivo:**
 
-- ela **não pergunta passivamente** — ela puxa decisões
-- ela **propõe ADRs** quando atinge o triplo critério
-- ela **atualiza CONTEXT.md inline** ao resolver termos
+- ela **não pergunta passivamente** — ela puxa decisões com recomendação
+- ela **propõe ADRs** quando uma pergunta bate no triplo critério (escopo da fila é o candidato óbvio)
+- ela **atualiza CONTEXT.md inline** ao resolver termos novos (*queue scope*, *queue policy*)
 
 <!--
 Fallback screenshot comentado — não vai dar tempo de produzir antes da apresentação.
@@ -1216,12 +1400,18 @@ Se mudar de ideia, descomentar este bloco:
 -->
 
 <!--
-Demo ao vivo. Se o LLM lentar ou travar, eu corto e mostro o screenshot.
+Demo ao vivo. O prompt é literalmente a mesma frase do slide "O caso" — sem termos técnicos, sem perguntas pré-formuladas. A skill que vai puxar tudo.
+
+As perguntas que devem aparecer (e que você NÃO trouxe prontas):
+- fila no hub ou retry-loop no SDK?
+- escopo: sala, modelo ou participante?
+- hub é in-memory, fila some no restart, OK?
+- eventos novos (llm.queued/dequeued) ou estender llm.request?
 
 Pontos a destacar ao vivo (apontar com o cursor no terminal):
-1. Perguntas que vêm com RECOMENDAÇÃO ("vou sugerir SQLite por X, Y, Z"). Não é entrevista neutra — é design review.
-2. Quando uma pergunta atinge "irreversível + surpreendente + trade-off", ela propõe ADR. Mostro nascendo.
-3. Termos novos (correlation key, event envelope) vão pro CONTEXT.md AO RESOLVER, não no final. Abro o arquivo antes/depois.
+1. As perguntas vêm com RECOMENDAÇÃO — não é entrevista neutra, é design review. "Vou sugerir fila no hub porque X, Y, Z."
+2. A pergunta sobre ESCOPO DA FILA bate nos 3 critérios — irreversível, surprising sem contexto, trade-off real. ADR nasce ali, mostro acontecendo.
+3. Termos como "queue policy" e "queue scope" só aparecem AGORA — vão pro CONTEXT.md AO RESOLVER, não no final. Abro o arquivo antes/depois.
 
 Tempo: 2min30. Slide mais longo da demo.
 -->
@@ -1280,35 +1470,35 @@ $ /to-issues
 
 <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
 
-<div class="p-2 border rounded bg-stone-50/40">
-  <TriageLabel type="afk" />
-  <span class="ml-2 font-semibold">Define `RequestEvent` envelope</span>
-  <div class="opacity-60 mt-1">contrato pequeno, testável</div>
-</div>
-
-<div class="p-2 border rounded bg-stone-50/40">
-  <TriageLabel type="afk" />
-  <span class="ml-2 font-semibold">SQLite persistence layer</span>
-  <div class="opacity-60 mt-1">esquema fixado em ADR</div>
-</div>
-
-<div class="p-2 border rounded bg-stone-50/40">
+<TriageCard type="hitl" size="sm">
   <TriageLabel type="hitl" />
-  <span class="ml-2 font-semibold">Aggregate views (p50/p95)</span>
-  <div class="opacity-60 mt-1">precisa olho humano nos cortes</div>
-</div>
+  <span class="ml-2 font-semibold">Definir escopo da fila (ADR)</span>
+  <div class="opacity-60 mt-1">sala vs modelo vs participante</div>
+</TriageCard>
 
-<div class="p-2 border rounded bg-stone-50/40">
-  <TriageLabel type="afk" />
-  <span class="ml-2 font-semibold">requestId em CLI/SDK/TUI</span>
-  <div class="opacity-60 mt-1">propagação mecânica</div>
-</div>
-
-<div class="p-2 border rounded bg-stone-50/40 col-span-2">
+<TriageCard type="hitl" size="sm">
   <TriageLabel type="hitl" />
-  <span class="ml-2 font-semibold">Tracing shape pra `gambi agents`</span>
-  <div class="opacity-60 mt-1">decisão arquitetural — não delegar</div>
-</div>
+  <span class="ml-2 font-semibold">Atualizar contrato do inference plane + semantics SDK</span>
+  <div class="opacity-60 mt-1">wait/cancel — quebra OpenAI compat?</div>
+</TriageCard>
+
+<TriageCard type="afk" size="sm">
+  <TriageLabel type="afk" />
+  <span class="ml-2 font-semibold">Schema: <code>room.defaults.queue</code></span>
+  <div class="opacity-60 mt-1">depth + timeout policy em <code>types.ts</code></div>
+</TriageCard>
+
+<TriageCard type="afk" size="sm">
+  <TriageLabel type="afk" />
+  <span class="ml-2 font-semibold">FIFO em-memory no <code>hub.ts</code></span>
+  <div class="opacity-60 mt-1">substitui o reject <code>PARTICIPANT_BUSY</code></div>
+</TriageCard>
+
+<TriageCard type="afk" size="sm" class="col-span-2">
+  <TriageLabel type="afk" />
+  <span class="ml-2 font-semibold">Eventos SSE: <code>llm.queued</code> · <code>llm.dequeued</code> + <code>queuedMs</code> em <code>llm.complete</code></span>
+  <div class="opacity-60 mt-1">propagação mecânica pela TUI</div>
+</TriageCard>
 
 </div>
 
@@ -1346,15 +1536,15 @@ $ /handoff
 
 <div class="mt-6 grid grid-cols-2 gap-4">
 
-<div class="p-3 border-2 border-emerald-600 rounded bg-emerald-50/30 text-sm">
+<TriageCard type="afk" size="md" class="text-sm">
   <TriageLabel type="afk" />
-  <div class="mt-2"><strong>"Define RequestEvent envelope"</strong> → fila do agente noturno</div>
-</div>
+  <div class="mt-2"><strong>"Schema da fila + FIFO no hub"</strong> → fila do agente noturno</div>
+</TriageCard>
 
-<div class="p-3 border-2 border-amber-600 rounded bg-amber-50/30 text-sm">
+<TriageCard type="hitl" size="md" class="text-sm">
   <TriageLabel type="hitl" />
-  <div class="mt-2"><strong>"Tracing shape"</strong> → fica na minha fila amanhã de manhã</div>
-</div>
+  <div class="mt-2"><strong>"Escopo da fila + contrato do plano"</strong> → fica na minha fila amanhã de manhã</div>
+</TriageCard>
 
 </div>
 
@@ -1376,7 +1566,7 @@ Tempo: 1min30.
 
 ```mermaid {scale: 0.9, theme: 'base', themeVariables: { 'background': 'transparent', 'fontFamily': 'inherit' }}
 flowchart LR
-  I["Issue grande<br/>e ambígua"] --> Out["issues escopadas<br/>com labels AFK / HITL<br/>+ CONTEXT.md + ADRs + PRD + handoff doc"]
+  I["Uma ideia<br/>numa frase"] --> Out["5 issues escopadas<br/>com labels AFK / HITL<br/>+ CONTEXT.md + ADRs + PRD + handoff doc"]
   classDef before fill:#fee2e2,stroke:#991b1b,stroke-width:2px,color:#7f1d1d,font-weight:600
   classDef after fill:#d1fae5,stroke:#065f46,stroke-width:2px,color:#064e3b,font-weight:600
   class I before

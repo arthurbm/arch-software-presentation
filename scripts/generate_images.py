@@ -109,6 +109,40 @@ PROMPTS: dict[str, tuple[str, str]] = {
         "whiteboard sketch.",
         "1536x1024",
     ),
+    "vibe-coding-monitor.png": (
+        "Cinematic editorial photograph, wide 3:2, dark warm palette. A "
+        "solitary figure at a wooden desk in a dim room at dusk, only the "
+        "back of their head visible, staring at a glowing amber-tinted "
+        "monitor whose content is out of focus. Sandstone walls, brass desk "
+        "lamp casting warm pools of light, dust motes in the air. Mood: "
+        "detached, hypnotic, slightly ominous. No text, no UI elements "
+        "legible. Shot on 50mm, shallow depth of field, film grain.",
+        "1536x1024",
+    ),
+    "architects-table.png": (
+        "Cinematic editorial photograph, vertical 4:5 framing for an "
+        "image-right slide layout. Architect's worktable seen from above at "
+        "golden hour, warm sandstone surface. On it: a half-rolled blueprint "
+        "with faint pencil lines, a brass compass, a worn leather-bound "
+        "notebook open to handwritten notes, an unlit oil lamp. No hands, "
+        "no people. Warm amber and oak palette, soft directional light from "
+        "upper left. Mood: contemplative, deliberate, the weight of "
+        "decisions. No legible text on any document. Shot 85mm, medium "
+        "depth of field.",
+        "1024x1536",
+    ),
+    "cathedral-restoration.png": (
+        "Cinematic editorial photograph, wide 3:2. Interior of a stone "
+        "cathedral mid-restoration at golden hour. Scaffolding holds carved "
+        "columns being repaired by unseen hands — chisels and mallets "
+        "resting on a wooden plank, fresh sandstone blocks stacked neatly "
+        "beside weathered original masonry. Warm amber light streaming "
+        "through high arched windows, dust suspended in beams. No people "
+        "visible. Continuity with hero cathedral aesthetic — same "
+        "architectural universe, now in repair. No text. Shot 35mm, deep "
+        "depth of field.",
+        "1536x1024",
+    ),
     "improve-arch-inspect.png": (
         "A wide editorial illustration in late afternoon light: a single "
         "architect in simple work clothes, holding a brass flashlight, "

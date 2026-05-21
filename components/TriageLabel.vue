@@ -19,20 +19,29 @@ withDefaults(defineProps<{
   display: inline-block;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-weight: 700;
   color: white;
-  border-radius: 0.25rem;
+  border-radius: 0.2rem;
   vertical-align: middle;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
 }
 .triage-label.sm {
   font-size: 0.625rem;
-  padding: 0.1rem 0.4rem;
+  padding: 0.12rem 0.45rem;
 }
 .triage-label.md {
   font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
+  padding: 0.22rem 0.65rem;
 }
-.triage-label.afk { background: rgb(5, 150, 105); }
-.triage-label.hitl { background: rgb(217, 119, 6); }
+.triage-label.afk {
+  background: linear-gradient(180deg, rgb(16, 185, 129), rgb(5, 150, 105));
+}
+.triage-label.hitl {
+  background: linear-gradient(180deg, rgb(245, 158, 11), rgb(217, 119, 6));
+}
 </style>
